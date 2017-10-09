@@ -15,7 +15,7 @@ Allt í lagi, svo við erum komin með kerfi þar sem það er hægt að hafa ei
 Önnur hugsanleg (en alls ekki góð) lausn væri að einfaldlega nota `pygame.time.``wait`() þegar við fáum eventið:  
 
     genericEvent = USEREVENT+1  
-    pygame.event.post(pygame.event.Event(genericEvent, code='delayedSongStart',))  
+    pygame.event.post(pygame.event.Event(genericEvent, code='delayedSongStart',))
     while True:  
         ...  
         for event in pygame.event.get():  
@@ -33,13 +33,13 @@ Mín lausn er að nota _threading_.
 Ef að þið viljið læra meira um threading í python mæli ég með python vefsíðunni sem heldur utan um documentation. Hérna er það fyrir [python 2](https://docs.python.org/2/library/threading.html), og [python 3](https://docs.python.org/3/library/threading.html). Ókei, næst skulum við koma fyrir _DelayedGenericEvent_ í event loop-unni:  
 
     delayedGenericEvent = USEREVENT+2  
-    pygame.event.post(pygame.event.Event(delayedGenericEvent, code='songStart', delay=10.0,))  
+    pygame.event.post(pygame.event.Event(delayedGenericEvent, code='songStart', delay=10.0,))
     while True:  
         ...  
         for event in pygame.event.get():  
             ...  
-            if event.type == delayedGenericEvent:  
-                delayTimer = Timer(event.delay, delayedEventHandling, args=(event,))  
+            if event.type == delayedGenericEvent:
+                delayTimer = Timer(event.delay, delayedEventHandling, args=(event,))
                 delayTimer.start()  
         ...  
     def delayedEventHandling(event)  
@@ -49,13 +49,13 @@ Takið eftir því að við erum að nota Timer object. Við látum það bíða
 
     genericEvent = USEREVENT+1  
     delayedGenericEvent = USEREVENT+2  
-    pygame.event.post(pygame.event.Event(delayedGenericEvent, code='songStart', delay=10.0,))  
+    pygame.event.post(pygame.event.Event(delayedGenericEvent, code='songStart', delay=10.0,))
     while True:  
         ...  
         for event in pygame.event.get():  
             ...  
             if event.type == delayedGenericEvent:  
-                delayTimer = Timer(event.delay, delayedEventHandling, args=(event,))  
+                delayTimer = Timer(event.delay, delayedEventHandling, args=(event,))
                 delayTimer.start()  
             if event.type == genericEvent:  
                 if event.code == 'songStart':  
