@@ -45,7 +45,7 @@ Ef að þið viljið læra meira um threading í python mæli ég með python ve
     def delayedEventHandling(event)  
         #gerir eitthvað  
         pass  
-Takið eftir því að við erum að nota Timer object. Við látum það bíða í 10 sekúndur og svo kveikjum við á `delayedEventHandling()` aðferðinni og við sendum líka sjálfan eventinn með. Allt í lagi, til að láta þetta virka og gera þetta **thread safe **þurfum við að bæta aftur inn _genericEvent_.  
+Takið eftir því að við erum að nota Timer object. Við látum það bíða í 10 sekúndur og svo kveikjum við á `delayedEventHandling()` aðferðinni og við sendum líka sjálfan eventinn með. Allt í lagi, til að láta þetta virka og gera þetta **thread safe** þurfum við að bæta aftur inn _genericEvent_.  
 
     genericEvent = USEREVENT+1  
     delayedGenericEvent = USEREVENT+2  
